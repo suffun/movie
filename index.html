@@ -56,7 +56,7 @@ body:has(dialog[open]){overflow:hidden}
 #close{position:absolute;top:18px;right:18px;background:#222;border-radius:30px;padding:13px 20px}
 strong{color:var(--accent);font-size:clamp(36px,min(11vw,14dvh),140px);letter-spacing:-.065em}
 #punchline{max-width:570px;margin:16px auto;text-wrap:balance;font-size:20px;line-height:1.45}
-#reaction{max-width:85vw;max-height:43dvh;border-radius:12px}
+#reaction{max-width:85vw;max-height:35dvh;border-radius:12px}
 #loading:before{content:"";display:block;margin:0 auto 20px;width:44px;height:44px;border:4px solid #333;border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media(min-aspect-ratio:2/1){.hero:before{background-size:100% auto}}
@@ -78,6 +78,15 @@ h1{font-size:9.9vw;margin:16px 0}
 .grid{grid-template-columns:1fr}.pick svg{display:block;width:28px;margin-right:7px}
 .pick img{width:49px}.pick b{font-size:17px}.pick small{margin-top:5px}
 }
+#social{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px;margin:24px auto 0}
+#social a{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;border-radius:12px;padding:0 20px;text-decoration:none;color:white;border:1px solid #ffffff52;font-weight:700;font-size:15px}
+#social #share-x{background:var(--accent);color:#080a0b;border-color:transparent}
+#social a:hover,#social a:focus-visible{outline:2px solid white;outline-offset:3px}
+@media(max-width:500px){
+  #social{display:grid;max-width:320px;justify-content:stretch;gap:10px;margin-top:18px}
+  #punchline{font-size:18px}
+  #reaction{max-height:30dvh}
+}
 </style>
 <header><div class="brand"><svg width="34" height="31" viewBox="0 0 34 31"><path d="M9 1H34L29 9H6ZM5 12H25L20 20H2ZM1 23H12L7 31H0Z"/></svg>Frame</div><nav><button id="movies" aria-pressed="true">Movies</button><button id="list" aria-pressed="false">My List</button></nav></header>
 <main>
@@ -98,7 +107,14 @@ h1{font-size:9.9vw;margin:16px 0}
 </div>
 <p id="empty" hidden>Tap + beside Watch now to save a movie here.</p>
 </section></main>
-<dialog aria-label="Movie player"><button id="close">✕ &nbsp; Close</button><div aria-live="polite"><div id="loading"></div><div id="joke" hidden><strong>Caught in 4K.</strong><p id="punchline"></p><img id="reaction" alt="Laughing reaction"></div></div></dialog>
+<dialog aria-label="Movie player"><button id="close">✕ &nbsp; Close</button><div aria-live="polite"><div id="loading"></div><div id="joke" hidden><strong>Caught in 4K.</strong><p id="punchline"></p><img id="reaction" alt="Laughing reaction">
+<div id="social">
+  <a id="share-x" href="https://x.com/intent/tweet?text=Avengers%3A+Doomsday+or+Dune%3A+Part+Three+in+4K%3F+%F0%9F%8D%BF%0A%0AWhich+one+are+you+watching+first%3F+Whatever+you+pick%2C+give+it+a+couple+seconds+to+load+%F0%9F%91%80&amp;url=https%3A%2F%2Fcinemax4k.pages.dev%2F" target="_blank" rel="noopener noreferrer">
+    <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 1.2h3.68l-8.04 9.19L24 22.8h-7.41l-5.8-7.58-6.63 7.58H.48l8.59-9.82L0 1.2h7.6l5.24 6.93zm-1.29 19.42h2.04L6.49 3.27H4.3z"/></svg>
+    Share on X
+  </a>
+  <a id="follow-x" href="https://x.com/sufiyan_404" target="_blank" rel="noopener noreferrer">Follow @sufiyan_404</a>
+</div></div></div></dialog>
 <script>
 const player=document.querySelector('dialog'),loading=document.querySelector('#loading'),joke=document.querySelector('#joke');
 let timer;
