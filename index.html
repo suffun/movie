@@ -32,12 +32,18 @@ h1 span{display:block;font-size:.45em;letter-spacing:.18em;margin:0 0 8px 3px}
 .meta b{border:1px solid #ffffff80;padding:3px 6px;font-size:12px;border-radius:4px}
 #summary{font-size:17px;line-height:1.55;color:#e3e3e3;max-width:465px;margin:19px 0 26px;text-wrap:pretty}
 .actions{gap:12px}
-#play,#save{height:54px;border-radius:12px;justify-content:center;font-weight:700}
-#play{background:var(--accent);color:#090b09;padding:0 32px;gap:12px}
-#play:before{content:"";border:8px solid transparent;border-left:13px solid;border-right:0}
-#save{display:grid;place-items:center;background:#ffffff18;border:1px solid #ffffff55;width:54px;font-size:27px}
-#save[aria-pressed=true]{color:var(--accent)}
-#play:hover,#save:hover{filter:brightness(1.15);box-shadow:0 0 0 2px white}
+#play,#save{height:54px;border-radius:999px;justify-content:center;font-weight:700}
+#play{background:var(--accent);color:#090b09;padding:0 32px;gap:10px;letter-spacing:-.3px}
+#save,#close{display:grid;place-items:center;background:#ffffff12;border:1px solid #ffffff38;color:white}
+#save{width:54px;flex:none}
+#save[aria-pressed=true]{color:var(--accent);border-color:currentColor;background:color-mix(in srgb,var(--accent) 12%,#080a0b)}
+#save[aria-pressed=true] svg{fill:currentColor}
+#notice{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);padding:13px 20px;border-radius:24px;color:white;background:#22262b;border:1px solid #ffffff30;font-weight:600;font-size:14px;pointer-events:none;white-space:nowrap;z-index:4;box-shadow:0 6px 30px #0008}
+#notice:empty{display:none}
+@media(hover:hover){
+  #play:hover,#share-x:hover{filter:brightness(.9)}
+  #save:hover,#close:hover{background:#ffffff25}
+}
 .library{margin:12px var(--pad) 48px}
 h2{font-size:24px;letter-spacing:-.8px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
@@ -53,7 +59,7 @@ h2{font-size:24px;letter-spacing:-.8px}
 dialog{background:#080a0b;color:white;width:100%;max-width:none;height:100%;max-height:none;border:0;text-align:center;padding:74px 16px 22px}
 dialog[open]{display:grid;place-content:safe center}
 body:has(dialog[open]){overflow:hidden}
-#close{position:absolute;top:18px;right:18px;background:#222;border-radius:30px;padding:13px 20px}
+#close{position:absolute;width:46px;height:46px;border-radius:50%}
 strong{color:var(--accent);font-size:clamp(36px,min(11vw,14dvh),140px);letter-spacing:-.065em}
 #punchline{max-width:570px;margin:16px auto;text-wrap:balance;font-size:20px;line-height:1.45}
 #reaction{max-width:85vw;max-height:35dvh;border-radius:12px}
@@ -85,12 +91,20 @@ button,a{touch-action:manipulation}
   .meta{justify-content:center;font-size:13px;gap:6px}
   .meta b{font-size:11px;padding:3px 5px}
   #summary{font-size:15px;margin:13px auto 18px;line-height:1.4;text-wrap:balance;color:#dedfe1}
-  #play{flex:1;font-size:17px}
-  #play,#save{border-radius:14px}
+  .actions{max-width:390px;margin:22px auto 0;gap:12px}
+  #play{flex:1;font-size:17px;background:linear-gradient(#fff,#edf0ee);box-shadow:0 4px 16px #0004;padding:0 14px}
+  #play,#save{height:56px}
+  #save{width:56px}
+  #play svg{width:22px;height:22px}
+  button,a{-webkit-tap-highlight-color:transparent}
+  #play:active,#share-x:active{filter:brightness(.84)}
+  #save:active,#close:active{background:#ffffff35}
   #switcher{display:flex;justify-content:center}
+  #switcher button:first-child{justify-items:end;padding-right:6px}
+  #switcher button:last-child{justify-items:start;padding-left:6px}
   #switcher button{display:grid;place-items:center;min-width:44px;height:44px}
-  #switcher button:before{content:"";width:29px;height:4px;border-radius:6px;background:#494a4c}
-  #switcher [aria-pressed=true]:before{background:var(--accent)}
+  #switcher button:before{content:"";width:7px;height:7px;border-radius:9px;background:#707276}
+  #switcher [aria-pressed=true]:before{width:24px;background:var(--accent)}
   .library{margin-top:0;margin-bottom:22px}
   h2{font-size:21px;margin:6px 0 16px}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
@@ -112,11 +126,11 @@ button,a{touch-action:manipulation}
 #close{top:calc(12px + env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));min-height:44px}
 dialog[open]{padding:calc(66px + env(safe-area-inset-top)) 16px calc(18px + env(safe-area-inset-bottom))}
 @media(max-width:600px){
-  #social{display:grid;max-width:320px;justify-content:stretch;gap:10px;margin-top:18px}
+  #social{display:grid;width:min(78vw,300px);justify-content:stretch;gap:10px;margin-top:18px}
   #punchline{font-size:18px}
   #joke strong{font-size:12.6vw}
   #reaction{display:block;width:min(76vw,330px);height:auto;max-height:37dvh;object-fit:contain;margin:22px auto}
-  #share-x{min-height:52px}
+  #social #share-x{min-height:52px;border-radius:999px;font-size:16px}
   #loading{line-height:1.6}
 }
 @media(max-height:500px) and (orientation:landscape){
@@ -130,7 +144,8 @@ dialog[open]{padding:calc(66px + env(safe-area-inset-top)) 16px calc(18px + env(
   dialog[open]{padding-inline:max(18px,env(safe-area-inset-left),env(safe-area-inset-right))}
 }
 @media(prefers-reduced-motion:no-preference){
-  .pick:active,#play:active,#save:active{transform:scale(.97)}
+  .pick,#play,#save,#share-x,#close,#switcher button:before{transition:transform .14s ease,background-color .18s ease,width .2s ease}
+  .pick:active,#play:active,#save:active,#share-x:active,#close:active{transform:scale(.97)}
   #joke:not([hidden]){animation:appear .24s ease-out}
   @keyframes appear{from{opacity:0;transform:translateY(10px)}}
 
@@ -144,7 +159,10 @@ dialog[open]{padding:calc(66px + env(safe-area-inset-top)) 16px calc(18px + env(
 <h1 aria-live="polite"><span>Avengers</span>Doomsday</h1>
 <div class="meta">2026 · <span id="genre">Action · Adventure</span><b>4K UHD</b><b>HDR</b></div>
 <p id="summary"></p>
-<div class="actions"><button id="play">Watch now</button><button id="save" aria-label="Add to My List">+</button></div>
+<div class="actions">
+  <button id="play"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M5 4.8c0-1.7 1.9-2.7 3.3-1.8l12 7.2c1.4.8 1.4 2.8 0 3.6L8.3 21C6.9 21.9 5 20.9 5 19.2Z"/></svg>Watch now</button>
+  <button id="save" aria-label="Add to My List"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-4.5L5 21Z"/></svg></button>
+</div>
 <div id="switcher" role="group" aria-label="Choose featured movie">
   <button aria-label="Show Avengers: Doomsday"></button>
   <button aria-label="Show Dune: Part Three"></button>
@@ -157,9 +175,9 @@ dialog[open]{padding:calc(66px + env(safe-area-inset-top)) 16px calc(18px + env(
 <button class="pick"><img src="avengers_doomsday.jpg" alt="" width="1012" style="height:auto"><span><b>Avengers: Doomsday</b><small>Action · 4K UHD</small></span><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="17" stroke="#ffffff75" fill="none"/><path d="M15 11L25 18L15 25Z" fill="white"/></svg></button>
 <button class="pick"><img src="dune_part_three.jpg" alt="" width="1012" style="height:auto"><span><b>Dune: Part Three</b><small>Sci-Fi · 4K UHD</small></span><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="17" stroke="#ffffff75" fill="none"/><path d="M15 11L25 18L15 25Z" fill="white"/></svg></button>
 </div>
-<p id="empty" hidden>Tap + beside Watch now to save a movie here.</p>
-</section></main>
-<dialog aria-label="Movie player"><button id="close">✕ &nbsp; Close</button><div aria-live="polite"><div id="loading"></div><div id="joke" hidden><strong>Caught in 4K.</strong><p id="punchline"></p><img id="reaction" alt="Laughing reaction">
+<p id="empty" hidden>Tap the bookmark beside Watch now to save a movie here.</p>
+</section></main><div id="notice" role="status"></div>
+<dialog aria-label="Movie player"><button id="close" aria-label="Close"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button><div aria-live="polite"><div id="loading"></div><div id="joke" hidden><strong>Caught in 4K.</strong><p id="punchline"></p><img id="reaction" alt="Laughing reaction">
 <div id="social">
   <a id="share-x" href="https://x.com/intent/tweet?text=Avengers%3A+Doomsday+or+Dune%3A+Part+Three+in+4K%3F+%F0%9F%8D%BF%0A%0AWhich+one+are+you+watching+first%3F+Whatever+you+pick%2C+give+it+a+couple+seconds+to+load+%F0%9F%91%80&amp;url=https%3A%2F%2Fcinemax4k.pages.dev%2F" target="_blank" rel="noopener noreferrer">
     <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 1.2h3.68l-8.04 9.19L24 22.8h-7.41l-5.8-7.58-6.63 7.58H.48l8.59-9.82L0 1.2h7.6l5.24 6.93zm-1.29 19.42h2.04L6.49 3.27H4.3z"/></svg>
@@ -268,7 +286,7 @@ function refresh(){
   switches.forEach((button,i)=>button.setAttribute('aria-pressed',i===selected));
   const active=saved.has(selected);
   const save=find('#save');
-  save.textContent=active?'✓':'+';
+
   save.title=active?'Remove from My List':'Add to My List';
   save.setAttribute('aria-label',save.title);
   save.setAttribute('aria-pressed',active);
@@ -290,10 +308,14 @@ function select(i){
   find('#summary').textContent=summary;
   refresh();
 }
+let noticeTimer;
 find('#save').onclick=()=>{
   if(saved.has(selected))saved.delete(selected);else saved.add(selected);
   try{localStorage.setItem('frame-list',JSON.stringify([...saved]))}catch{}
   refresh();
+  clearTimeout(noticeTimer);
+  find('#notice').textContent=saved.has(selected)?'Added to My List':'Removed from My List';
+  noticeTimer=setTimeout(()=>find('#notice').textContent='',1600);
 };
 find('#movies').onclick=()=>{onlySaved=false;refresh()};
 find('#list').onclick=()=>{onlySaved=true;refresh();find('.library').scrollIntoView({block:'nearest'})};
