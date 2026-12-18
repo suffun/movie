@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Avengers: Doomsday & Dune: Part Three | Frame 4K</title>
+<meta name="description" content="A 4K double feature. Pick your movie and press play.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#090a0c;color:#fafafa;font:16px Arial,sans-serif}header,main,footer{width:min(90%,1280px);margin:auto}header,footer,.brand,button,.meta{display:flex;align-items:center}header,footer{justify-content:space-between}header{height:88px;border-bottom:1px solid #292a2d}.brand{font-size:29px;font-weight:900;letter-spacing:-1.6px;gap:11px}.brand svg{fill:#c1ff47}button{font:600 16px Arial;justify-content:center;gap:10px;border:0;border-radius:40px;cursor:pointer;background:white;color:#101113;padding:16px 25px;transition:.2s}button:hover,button:focus-visible{background:#c1ff47;color:black}#share,#close{background:#191a1d;border:1px solid #343539;color:white;font-size:14px;padding:11px 17px}#share:hover,#close:hover{border-color:white}h1{font-size:clamp(34px,4vw,60px);letter-spacing:-.055em;margin:0}section{display:grid;grid-template-columns:1fr 1fr;gap:22px}article{position:relative;isolation:isolate;overflow:hidden;border-radius:20px;height:clamp(455px,61vh,700px);display:flex;flex-direction:column;justify-content:end;padding:clamp(22px,2.6vw,42px);box-shadow:inset 0 0 0 1px #ffffff22;background:#181a1d}article:before,article:after{content:"";position:absolute;inset:0;z-index:-1}article:before{background:url(stills.jpg) center top/auto 200% no-repeat}article+article:before{background-position:center bottom}article:after{background:linear-gradient(transparent 35%,#0003 48%,#000e 100%)}.tag{position:absolute;left:24px;top:24px;border-radius:6px;padding:6px 9px;font-size:12px;font-weight:700;letter-spacing:1px;background:#08090bd9;border:1px solid #ffffff52}h2{font-size:clamp(27px,3.05vw,49px);letter-spacing:-.05em;margin:0}.meta{margin:13px 0 26px;color:#eee;gap:12px;font-size:15px}.meta i{width:4px;height:4px;border-radius:50%;background:#aaa}article button{align-self:start}article button:before{content:"";border:8px solid transparent;border-right:0;border-left:13px solid}footer{font-size:13px;color:#92949a;padding:26px 0 40px}.intro{margin:44px 0 27px}small{display:block;color:#c1ff47;font:bold 12px Arial;letter-spacing:2.2px;margin-bottom:10px}dialog{background:#090a0c;color:white;width:100%;max-width:none;height:100%;max-height:none;border:0;text-align:center;padding:24px}dialog[open]{display:grid;place-content:center}#close{position:absolute;top:24px;right:24px}strong{color:#c1ff47;font-size:clamp(48px,9vw,140px);letter-spacing:-.065em}p{color:#ccc;font-size:18px;line-height:1.5}#loading:before{content:"";display:block;margin:0 auto 20px;width:44px;height:44px;border:4px solid #333;border-top-color:#c1ff47;border-radius:50%;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}#copy{margin:28px auto}
+@media(max-width:760px){section{grid-template-columns:1fr;gap:16px}article{height:clamp(390px,108vw,540px)}header{height:72px}.intro{margin:30px 0 20px}.brand{font-size:25px}.tag{left:18px;top:18px}.meta{margin:10px 0 20px}footer{font-size:12px}}
+</style>
+<header><div class="brand"><svg width="34" height="31" viewBox="0 0 34 31"><path d="M9 1H34L29 9H6ZM5 12H25L20 20H2ZM1 23H12L7 31H0Z"/></svg>Frame</div><button id="share"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="12" r="3"/><circle cx="19" cy="5" r="3"/><circle cx="19" cy="19" r="3"/><path d="M8 11L16 6M8 13L16 18"/></svg>Share link</button></header>
+<main><div class="intro"><small>DOUBLE FEATURE</small><h1>Now streaming</h1></div>
+<section>
+<article><span class="tag">4K UHD</span><h2>Avengers: Doomsday</h2><div class="meta">2026<i></i>Action<i></i>Adventure</div><button>Watch now</button></article>
+<article><span class="tag">4K UHD</span><h2>Dune: Part Three</h2><div class="meta">2026<i></i>Sci-Fi<i></i>Adventure</div><button>Watch now</button></article>
+</section></main>
+<footer><span>© 2026 Frame</span><span>2160p &nbsp; · &nbsp; HDR &nbsp; · &nbsp; 5.1 Surround</span></footer>
+<dialog aria-label="Movie player"><button id="close">✕ &nbsp; Close</button><div aria-live="polite"><div id="loading"></div><div id="joke" hidden><strong>Caught in 4K.</strong><p id="line"></p><button id="copy">Copy prank link</button></div></div></dialog>
+<script>
+const player=document.querySelector('dialog'),loading=document.querySelector('#loading'),joke=document.querySelector('#joke');
+let timer;
+document.querySelectorAll('article button').forEach((button,i)=>button.onclick=()=>{
+clearTimeout(timer);loading.hidden=false;joke.hidden=true;
+loading.textContent='Loading '+button.parentElement.querySelector('h2').textContent+' in 4K…';
+player.showModal();
+timer=setTimeout(()=>{loading.hidden=true;joke.hidden=false;document.querySelector('#line').textContent=i?'You fell for it. The spice must flow, but this movie won’t.':'You fell for it. The only thing streaming is your friend’s tears of laughter.'},2100)
+});
+document.querySelector('#close').onclick=()=>player.close();
+player.onclose=()=>clearTimeout(timer);
+for(const b of document.querySelectorAll('#share,#copy')){
+const original=b.innerHTML;
+b.onclick=async()=>{try{await navigator.clipboard.writeText(location.href);b.textContent='Link copied!';setTimeout(()=>b.innerHTML=original,1800)}catch{prompt('Copy this link',location.href)}}
+}
+</script></html>
