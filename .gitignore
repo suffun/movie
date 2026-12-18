@@ -1,3 +1,5 @@
 /premiere/
 /*.tar.gz
 .DS_Store
+
+/.wrangler/
