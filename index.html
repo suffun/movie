@@ -78,6 +78,9 @@ h1{font-size:9.9vw;margin:16px 0}
 .grid{grid-template-columns:1fr}.pick svg{display:block;width:28px;margin-right:7px}
 .pick img{width:49px}.pick b{font-size:17px}.pick small{margin-top:5px}
 }
+#follow-x{display:grid;place-items:center;color:#fff;width:44px;height:44px;margin:0 -12px;opacity:.9}
+#follow-x:hover,#follow-x:focus-visible{color:var(--accent);opacity:1}
+@media(max-width:360px){nav{gap:14px}}
 #social{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px;margin:24px auto 0}
 #social a{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;border-radius:12px;padding:0 20px;text-decoration:none;color:white;border:1px solid #ffffff52;font-weight:700;font-size:15px}
 #social #share-x{background:var(--accent);color:#080a0b;border-color:transparent}
@@ -88,7 +91,7 @@ h1{font-size:9.9vw;margin:16px 0}
   #reaction{max-height:30dvh}
 }
 </style>
-<header><div class="brand"><svg width="34" height="31" viewBox="0 0 34 31"><path d="M9 1H34L29 9H6ZM5 12H25L20 20H2ZM1 23H12L7 31H0Z"/></svg>Frame</div><nav><button id="movies" aria-pressed="true">Movies</button><button id="list" aria-pressed="false">My List</button></nav></header>
+<header><div class="brand"><svg width="34" height="31" viewBox="0 0 34 31"><path d="M9 1H34L29 9H6ZM5 12H25L20 20H2ZM1 23H12L7 31H0Z"/></svg>Frame</div><nav><button id="movies" aria-pressed="true">Movies</button><button id="list" aria-pressed="false">My List</button><a id="follow-x" href="https://x.com/sufiyan_404" target="_blank" rel="noopener noreferrer" aria-label="View @sufiyan_404 on X" title="@sufiyan_404"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 1.2h3.68l-8.04 9.19L24 22.8h-7.41l-5.8-7.58-6.63 7.58H.48l8.59-9.82L0 1.2h7.6l5.24 6.93zm-1.29 19.42h2.04L6.49 3.27H4.3z"/></svg></a></nav></header>
 <main>
 <section class="hero">
 <div class="copy">
@@ -113,7 +116,6 @@ h1{font-size:9.9vw;margin:16px 0}
     <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 1.2h3.68l-8.04 9.19L24 22.8h-7.41l-5.8-7.58-6.63 7.58H.48l8.59-9.82L0 1.2h7.6l5.24 6.93zm-1.29 19.42h2.04L6.49 3.27H4.3z"/></svg>
     Share on X
   </a>
-  <a id="follow-x" href="https://x.com/sufiyan_404" target="_blank" rel="noopener noreferrer">Follow @sufiyan_404</a>
 </div></div></div></dialog>
 <script>
 const player=document.querySelector('dialog'),loading=document.querySelector('#loading'),joke=document.querySelector('#joke');
