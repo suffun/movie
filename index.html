@@ -110,15 +110,34 @@ const reactions=[
   ['dRpuo5W10QULRmnQaR','Quick, act surprised. Your popcorn is watching. 🍿','Cats howling with laughter'],
   ['XZP1CR4SALc14yoqJL','Bro saw “4K” and left common sense in 144p 💀','A man pointing and laughing'],
   ['ZTJnbcm4DpXTcLMamx','The group chat watching you type “it’s loading” 😂','Friends laughing around a laptop'],
-  ['vgh1lpnYvoessZzQNn','You just gave two seconds of your life to a spinning circle 😭','Two friends laughing and high-fiving']
+  ['vgh1lpnYvoessZzQNn','You just gave two seconds of your life to a spinning circle 😭','Two friends laughing and high-fiving'],
+  ["3HArhrTseTLN5KNVhl", "And the award for Best Supporting Clown goes to… 🏆", "A presenter in a tuxedo"],
+  ["3ctkctoAVxOpyWBs7A", "You clicked faster than the friend who sent this could type “trust me” 💀", "A laughing cat pointing at you"],
+  ["7hBAbHsIWpN0ECNjlV", "That moment you realize the trailer was longer than the movie 😭", "A woman looking stunned"],
+  ["DDgHvbLeMkemvhKxgB", "The only thing leaking tonight is a tear from my eye 😂", "A sea lion bobbing its head"],
+  ["GhjexFacI6U7TGCd09", "You turned off the lights for THIS? 💀", "A dog grinning in the dark"],
+  ["LJz8O6Y0QqtWotBsAW", "Even the dog knows what a sketchy link looks like 🐾", "A black Labrador giving you side-eye"],
+  ["ZRO0z3n1yZ3xbS06w0", "Your friend the second you replied “thanks bro” 🤣", "A man laughing and pointing at an awards show"],
+  ["b7SQf0LPt0AMxByNKS", "“I knew it was fake.” Sure, director. Great acting. 🎬", "A man smiling under an “I know it all” caption"],
+  ["eHjfqq9P2B8A2WfjM1", "So tell us… how long were you planning to keep this link to yourself? 🎤", "Two people sitting across from each other in an interview"],
+  ["l4FGBu5BPMzHnaNjy", "Cheers to the person who sent you this. Absolute cinema. 🥂", "Two people raising their glasses"],
+  ["ozt1RrPmbIfYNzalyQ", "Plot twist. You’re the entertainment. 🫵", "A white dog laughing and pointing"],
+  ["yNvPaHz8LI4I4jKKws", "You cast this to the TV? Tell the whole family I said hi 👋", "A smiling corgi looking into the camera"]
 ];
-let remaining=[],last;
+const historyKey='frame-reactions-v2';
+let seen=[];
 function nextReaction(){
-  if(!remaining.length) remaining=[...reactions];
-  const choices=remaining.filter(item=>item!==last);
-  last=choices[Math.floor(Math.random()*choices.length)];
-  remaining.splice(remaining.indexOf(last),1);
-  return last;
+  try{
+    const stored=JSON.parse(localStorage.getItem(historyKey));
+    if(Array.isArray(stored)) seen=stored.filter(id=>reactions.some(r=>r[0]===id));
+  }catch{}
+  const previous=seen.at(-1);
+  if(seen.length>=reactions.length) seen=[];
+  const choices=reactions.filter(([id])=>id!==previous&&!seen.includes(id));
+  const chosen=choices[Math.floor(Math.random()*choices.length)];
+  seen.push(chosen[0]);
+  try{localStorage.setItem(historyKey,JSON.stringify(seen))}catch{}
+  return chosen;
 }
 const find=selector=>document.querySelector(selector);
 const picks=[...document.querySelectorAll('.pick')];
