@@ -4,31 +4,100 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Avengers: Doomsday & Dune: Part Three | Frame 4K</title>
 <meta name="description" content="A 4K double feature. Pick your movie and press play.">
+<meta name="theme-color" content="#080a0b">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#090a0c;color:#fafafa;font:16px Arial,sans-serif}header,main,footer{width:min(90%,1280px);margin:auto}header,footer,.brand,button,.meta{display:flex;align-items:center}header,footer{justify-content:space-between}header{height:88px;border-bottom:1px solid #292a2d}.brand{font-size:29px;font-weight:900;letter-spacing:-1.6px;gap:11px}.brand svg{fill:#c1ff47}button{font:600 16px Arial;justify-content:center;gap:10px;border:0;border-radius:40px;cursor:pointer;background:white;color:#101113;padding:16px 25px;transition:.2s}button:hover,button:focus-visible{background:#c1ff47;color:black}#close{background:#191a1d;border:1px solid #343539;color:white;font-size:14px;padding:11px 17px}#close:hover{border-color:white}h1{font-size:clamp(34px,4vw,60px);letter-spacing:-.055em;margin:0}section{display:grid;grid-template-columns:1fr 1fr;gap:22px}article{position:relative;isolation:isolate;overflow:hidden;border-radius:18px;display:grid;align-items:center;grid-template-columns:46% 1fr;border:1px solid #ffffff20;background:#101113}
-article:before{content:"";position:absolute;inset:-50px;background:var(--art) center/cover;filter:blur(38px);opacity:.46;z-index:-1}
-article:first-child{--art:url(avengers_doomsday.jpg)}
-article:last-child{--art:url(dune_part_three.jpg)}
-img{display:block;width:100%;height:auto;box-shadow:10px 0 40px #0005}
-.details{padding:clamp(18px,2vw,34px)}
-.tag{display:inline-block;border-radius:4px;padding:5px 8px;font-size:12px;font-weight:700;letter-spacing:1px;border:1px solid #ffffff70;margin-bottom:18px}
-h2{font-size:clamp(26px,2.65vw,39px);letter-spacing:-.045em;margin:0;line-height:1.08}
-.meta{display:flex;flex-wrap:wrap;margin:14px 0 29px;color:#ddd;gap:8px;font-size:14px}.meta i{width:3px;height:3px;border-radius:50%;background:#aaa}
-article button{width:100%;padding:15px 10px}
-article button:before{content:"";border:8px solid transparent;border-right:0;border-left:13px solid}footer{font-size:13px;color:#92949a;padding:26px 0 40px}.intro{margin:44px 0 27px}small{display:block;color:#c1ff47;font:bold 12px Arial;letter-spacing:2.2px;margin-bottom:10px}dialog{background:#090a0c;color:white;width:100%;max-width:none;height:100%;max-height:none;border:0;text-align:center;padding:24px}dialog[open]{display:grid;place-content:center}#close{position:absolute;top:24px;right:24px}strong{color:#c1ff47;font-size:clamp(48px,9vw,140px);letter-spacing:-.065em}p{max-width:570px;margin:16px auto;text-wrap:balance;color:#ccc;font-size:18px;line-height:1.5}#loading:before{content:"";display:block;margin:0 auto 20px;width:44px;height:44px;border:4px solid #333;border-top-color:#c1ff47;border-radius:50%;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
-@media(max-width:1100px){section{max-width:790px;margin:auto}article{display:block}img{box-shadow:none}.details{padding:22px}.tag{position:absolute;top:16px;left:16px;background:#070809da}h2{font-size:clamp(22px,3vw,30px)}.meta{margin:12px 0 20px}main{max-width:790px}}
-@media(max-width:650px){section{grid-template-columns:1fr;gap:24px}main{max-width:410px}header{height:72px}.intro{margin:26px 0 20px}.brand{font-size:25px}footer{font-size:12px}h2{font-size:27px}}
-#reaction{width:auto;max-width:min(82vw,460px);height:auto;max-height:43dvh;margin:20px auto 0;border-radius:15px;box-shadow:none}
-dialog[open]{padding:78px 12px 20px;place-content:safe center}
-#joke strong{font-size:clamp(34px,min(10vw,13dvh),130px)}
+*{box-sizing:border-box}
+body{background:#080a0b;color:white;font:16px Arial,sans-serif;margin:0;--accent:#c2ff56;--pad:max(6vw,(100vw - 1400px)/2)}
+body.dune{--accent:#ffc37f}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+button:focus-visible{outline:3px solid white;outline-offset:5px}
+header,.brand,nav,.meta,.actions,.pick,.row,#play{display:flex;align-items:center}
+header,.row{justify-content:space-between}
+header{position:absolute;inset:0 0 auto;z-index:2;padding:0 var(--pad);height:88px}
+.brand{font-weight:900;font-size:30px;letter-spacing:-1.5px;gap:9px}
+.brand svg{fill:var(--accent)}
+nav{gap:28px}nav button{font-size:15px;font-weight:bold;padding:14px 0;color:#ddd}
+nav button[aria-pressed=true]{color:var(--accent);box-shadow:inset 0 -2px}
+.hero{isolation:isolate;position:relative;display:flex;align-items:end;padding:150px var(--pad) 5vh;min-height:clamp(530px,68svh,820px);overflow:hidden}
+.hero:before,.hero:after{content:"";position:absolute;inset:0;z-index:-1}
+.hero:before{background:url(stills.jpg) right top/max(100%, 155vh) auto no-repeat;background-size:auto 201%;width:100%;left:12%}
+.dune .hero:before{background-position:right bottom}
+.hero:after{background:linear-gradient(0deg,#080a0b 0%,transparent 49%,#0000 77%,#0009),linear-gradient(90deg,#080a0b 12%,#080a0bc9 32%,transparent 76%)}
+.copy{max-width:610px}
+.eyebrow{color:var(--accent);font-size:12px;letter-spacing:3px;font-weight:800;display:flex;align-items:center;gap:12px}
+.eyebrow:before{content:"";width:28px;height:2px;background:currentColor}
+h1{font-size:clamp(46px,6.8vw,110px);line-height:.94;letter-spacing:-.065em;margin:22px 0;text-transform:uppercase;font-weight:1000}
+h1 span{display:block;font-size:.45em;letter-spacing:.18em;margin:0 0 8px 3px}
+.meta{gap:10px;font-size:14px;color:#eee;flex-wrap:wrap}
+.meta b{border:1px solid #ffffff80;padding:3px 6px;font-size:12px;border-radius:4px}
+#summary{font-size:17px;line-height:1.55;color:#e3e3e3;max-width:465px;margin:19px 0 26px;text-wrap:pretty}
+.actions{gap:12px}
+#play,#save{height:54px;border-radius:12px;justify-content:center;font-weight:700}
+#play{background:var(--accent);color:#090b09;padding:0 32px;gap:12px}
+#play:before{content:"";border:8px solid transparent;border-left:13px solid;border-right:0}
+#save{display:grid;place-items:center;background:#ffffff18;border:1px solid #ffffff55;width:54px;font-size:27px}
+#save[aria-pressed=true]{color:var(--accent)}
+#play:hover,#save:hover{filter:brightness(1.15);box-shadow:0 0 0 2px white}
+.library{margin:12px var(--pad) 48px}
+h2{font-size:24px;letter-spacing:-.8px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.pick{border-radius:14px;background:linear-gradient(110deg,#1b2420,#121415);text-align:left;gap:22px;padding:12px 20px 12px 12px;border:1px solid #ffffff20}
+.pick+ .pick{background:linear-gradient(110deg,#30231e,#141415)}
+.pick[aria-pressed=true]{border-color:var(--accent)}
+.pick:hover{background:#252629}
+.pick img{width:78px;border-radius:7px;display:block}
+.pick b{font-size:clamp(17px,1.6vw,25px);letter-spacing:-.6px}
+.pick small{display:block;margin-top:9px;font-size:14px;color:#bbb}
+.pick svg{width:34px;margin-left:auto;flex:none}
+[hidden]{display:none!important}
+dialog{background:#080a0b;color:white;width:100%;max-width:none;height:100%;max-height:none;border:0;text-align:center;padding:74px 16px 22px}
+dialog[open]{display:grid;place-content:safe center}
+body:has(dialog[open]){overflow:hidden}
+#close{position:absolute;top:18px;right:18px;background:#222;border-radius:30px;padding:13px 20px}
+strong{color:var(--accent);font-size:clamp(36px,min(11vw,14dvh),140px);letter-spacing:-.065em}
+#punchline{max-width:570px;margin:16px auto;text-wrap:balance;font-size:20px;line-height:1.45}
+#reaction{max-width:85vw;max-height:43dvh;border-radius:12px}
+#loading:before{content:"";display:block;margin:0 auto 20px;width:44px;height:44px;border:4px solid #333;border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(min-aspect-ratio:2/1){.hero:before{background-size:100% auto}}
+@media(max-width:850px){
+.hero:before{left:0;background-position:center top}
+.dune .hero:before{background-position:center bottom}
+.hero:after{background:linear-gradient(#000b,transparent 24%,#080a0b70 40%,#080a0bf5 85%,#080a0b)}
+.hero{min-height:0;padding-top:clamp(230px,35svh,370px);padding-bottom:16px}
+header{height:68px}.brand{font-size:24px}.brand svg{width:26px}nav{gap:18px}nav button{font-size:14px}
+.grid{gap:12px}.pick{gap:12px;padding:9px}.pick svg{display:none}
+.pick img{width:58px}.pick small{font-size:12px}
+}
+@media(max-width:600px){
+body{--pad:5vw}
+h1{font-size:9.9vw;margin:16px 0}
+#summary{font-size:16px;margin:14px 0 20px;line-height:1.45}
+#play{flex:1}.meta{font-size:13px;gap:7px}
+.library{margin-top:4px}h2{font-size:21px;margin:16px 0}
+.grid{grid-template-columns:1fr}.pick svg{display:block;width:28px;margin-right:7px}
+.pick img{width:49px}.pick b{font-size:17px}.pick small{margin-top:5px}
+}
 </style>
-<header><div class="brand"><svg width="34" height="31" viewBox="0 0 34 31"><path d="M9 1H34L29 9H6ZM5 12H25L20 20H2ZM1 23H12L7 31H0Z"/></svg>Frame</div></header>
-<main><div class="intro"><small>DOUBLE FEATURE</small><h1>Now streaming</h1></div>
-<section>
-<article><img src="avengers_doomsday.jpg" width="1012" height="1500" alt="Avengers: Doomsday theatrical poster"><div class="details"><span class="tag">4K UHD</span><h2>Avengers: Doomsday</h2><div class="meta">2026<i></i>Action<i></i>Adventure</div><button>Watch now</button></div></article>
-<article><img src="dune_part_three.jpg" width="1012" height="1500" alt="Dune: Part Three theatrical poster"><div class="details"><span class="tag">4K UHD</span><h2>Dune: Part Three</h2><div class="meta">2026<i></i>Sci-Fi<i></i>Adventure</div><button>Watch now</button></div></article>
+<header><div class="brand"><svg width="34" height="31" viewBox="0 0 34 31"><path d="M9 1H34L29 9H6ZM5 12H25L20 20H2ZM1 23H12L7 31H0Z"/></svg>Frame</div><nav><button id="movies" aria-pressed="true">Movies</button><button id="list" aria-pressed="false">My List</button></nav></header>
+<main>
+<section class="hero">
+<div class="copy">
+<div class="eyebrow">NOW STREAMING</div>
+<h1 aria-live="polite"><span>Avengers</span>Doomsday</h1>
+<div class="meta">2026 · <span id="genre">Action · Adventure</span><b>4K UHD</b><b>HDR</b></div>
+<p id="summary"></p>
+<div class="actions"><button id="play">Watch now</button><button id="save" aria-label="Add to My List">+</button></div>
+</div>
+</section>
+<section class="library">
+<h2>Featured movies</h2>
+<div class="grid">
+<button class="pick"><img src="avengers_doomsday.jpg" alt="" width="1012" style="height:auto"><span><b>Avengers: Doomsday</b><small>Action · 4K UHD</small></span><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="17" stroke="#ffffff75" fill="none"/><path d="M15 11L25 18L15 25Z" fill="white"/></svg></button>
+<button class="pick"><img src="dune_part_three.jpg" alt="" width="1012" style="height:auto"><span><b>Dune: Part Three</b><small>Sci-Fi · 4K UHD</small></span><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="17" stroke="#ffffff75" fill="none"/><path d="M15 11L25 18L15 25Z" fill="white"/></svg></button>
+</div>
+<p id="empty" hidden>Tap + beside Watch now to save a movie here.</p>
 </section></main>
-<footer><span>© 2026 Frame</span><span>2160p &nbsp; · &nbsp; HDR &nbsp; · &nbsp; 5.1 Surround</span></footer>
 <dialog aria-label="Movie player"><button id="close">✕ &nbsp; Close</button><div aria-live="polite"><div id="loading"></div><div id="joke" hidden><strong>Caught in 4K.</strong><p id="punchline"></p><img id="reaction" alt="Laughing reaction"></div></div></dialog>
 <script>
 const player=document.querySelector('dialog'),loading=document.querySelector('#loading'),joke=document.querySelector('#joke');
@@ -51,16 +120,63 @@ function nextReaction(){
   remaining.splice(remaining.indexOf(last),1);
   return last;
 }
-document.querySelectorAll('article button').forEach(button=>button.onclick=()=>{
+const find=selector=>document.querySelector(selector);
+const picks=[...document.querySelectorAll('.pick')];
+const films=[
+  ['Avengers','Doomsday','Action · Adventure','Heroes from across the multiverse must unite when Doctor Doom threatens the worlds they call home.'],
+  ['Dune','Part Three','Sci-Fi · Adventure','Paul Atreides rules an empire, but the price of his visions threatens everything he loves.']
+];
+let selected=0,onlySaved=false;
+let saved=new Set();
+try{saved=new Set(JSON.parse(localStorage.getItem('frame-list')||'[]'))}catch{}
+function refresh(){
+  const active=saved.has(selected);
+  const save=find('#save');
+  save.textContent=active?'✓':'+';
+  save.title=active?'Remove from My List':'Add to My List';
+  save.setAttribute('aria-label',save.title);
+  save.setAttribute('aria-pressed',active);
+  find('#movies').setAttribute('aria-pressed',!onlySaved);
+  find('#list').setAttribute('aria-pressed',onlySaved);
+  find('h2').textContent=onlySaved?'My List':'Featured movies';
+  find('#empty').hidden=!onlySaved||saved.size>0;
+  picks.forEach((pick,i)=>{
+    pick.hidden=onlySaved&&!saved.has(i);
+    pick.setAttribute('aria-pressed',i===selected);
+  });
+}
+function select(i){
+  selected=i;
+  const [series,title,genre,summary]=films[i];
+  document.body.classList.toggle('dune',i===1);
+  find('h1').innerHTML='<span>'+series+'</span>'+title;
+  find('#genre').textContent=genre;
+  find('#summary').textContent=summary;
+  refresh();
+}
+find('#save').onclick=()=>{
+  if(saved.has(selected))saved.delete(selected);else saved.add(selected);
+  try{localStorage.setItem('frame-list',JSON.stringify([...saved]))}catch{}
+  refresh();
+};
+find('#movies').onclick=()=>{onlySaved=false;refresh()};
+find('#list').onclick=()=>{onlySaved=true;refresh();find('.library').scrollIntoView({block:'nearest'})};
+picks.forEach((pick,i)=>pick.onclick=()=>{
+  select(i);
+  play();
+});
+select(0);
+find('#play').onclick=play;
+function play(){
 clearTimeout(timer);loading.hidden=false;joke.hidden=true;
-loading.textContent='Loading '+button.parentElement.querySelector('h2').textContent+' in 4K…';
+loading.textContent='Loading '+picks[selected].querySelector('b').textContent+' in 4K…';
 const [id,line,alt]=nextReaction();
 punchline.textContent=line;
 reaction.alt=alt;
 reaction.src='reactions/'+id+'.gif';
 player.showModal();
 timer=setTimeout(()=>{loading.hidden=true;joke.hidden=false},2100)
-});
+}
 document.querySelector('#close').onclick=()=>player.close();
 player.onclose=()=>clearTimeout(timer);
 </script></html>
