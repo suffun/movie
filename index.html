@@ -91,11 +91,11 @@ button,a{touch-action:manipulation}
   .meta{justify-content:center;font-size:13px;gap:6px}
   .meta b{font-size:11px;padding:3px 5px}
   #summary{font-size:15px;margin:13px auto 18px;line-height:1.4;text-wrap:balance;color:#dedfe1}
-  .actions{max-width:390px;margin:22px auto 0;gap:12px}
-  #play{flex:1;font-size:17px;background:linear-gradient(#fff,#edf0ee);box-shadow:0 4px 16px #0004;padding:0 14px}
-  #play,#save{height:56px}
-  #save{width:56px}
-  #play svg{width:22px;height:22px}
+  .actions{display:grid;grid-template-columns:1fr min(220px,100% - 120px) 1fr;gap:10px;margin:22px auto 0}
+  #play{grid-column:2;font-size:16px;background:linear-gradient(#fff,#edf0ee);box-shadow:0 4px 16px #0004;padding:0 14px}
+  #play,#save{height:50px}
+  #save{width:50px;justify-self:start}
+  #play svg{width:20px;height:20px}
   button,a{-webkit-tap-highlight-color:transparent}
   #play:active,#share-x:active{filter:brightness(.84)}
   #save:active,#close:active{background:#ffffff35}
