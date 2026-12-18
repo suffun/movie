@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Avengers: Doomsday & Dune: Part Three | Frame 4K</title>
 <meta name="description" content="A 4K double feature. Pick your movie and press play.">
 <meta name="theme-color" content="#080a0b">
@@ -69,14 +69,38 @@ header{height:68px}.brand{font-size:24px}.brand svg{width:26px}nav{gap:18px}nav 
 .grid{gap:12px}.pick{gap:12px;padding:9px}.pick svg{display:none}
 .pick img{width:58px}.pick small{font-size:12px}
 }
+#switcher{display:none}
+button,a{touch-action:manipulation}
 @media(max-width:600px){
-body{--pad:5vw}
-h1{font-size:9.9vw;margin:16px 0}
-#summary{font-size:16px;margin:14px 0 20px;line-height:1.45}
-#play{flex:1}.meta{font-size:13px;gap:7px}
-.library{margin-top:4px}h2{font-size:21px;margin:16px 0}
-.grid{grid-template-columns:1fr}.pick svg{display:block;width:28px;margin-right:7px}
-.pick img{width:49px}.pick b{font-size:17px}.pick small{margin-top:5px}
+  body{--pad:5vw;padding-bottom:env(safe-area-inset-bottom)}
+  header{height:calc(64px + env(safe-area-inset-top));padding-top:env(safe-area-inset-top);text-shadow:0 1px 5px #000;background:linear-gradient(#050607d9,#05060766 65%,transparent)}
+  nav button{min-height:44px;text-shadow:inherit}
+  .hero{padding-top:calc(clamp(190px,30svh,310px) + env(safe-area-inset-top));padding-bottom:0;touch-action:pan-y pinch-zoom}
+  .hero:before{height:84%;background-size:auto 201%}
+  .hero:after{background:linear-gradient(#0006,transparent 24%,#080a0b66 36%,#080a0bee 62%,#080a0b 83%)}
+  .copy{width:100%;text-align:center}
+  .eyebrow{display:none}
+  h1{font-size:clamp(44px,14vw,78px);line-height:.98;margin:0 0 16px;text-shadow:0 3px 24px #000b}
+  h1 span{font-size:.38em;letter-spacing:.32em;margin:0 0 6px .32em}
+  .meta{justify-content:center;font-size:13px;gap:6px}
+  .meta b{font-size:11px;padding:3px 5px}
+  #summary{font-size:15px;margin:13px auto 18px;line-height:1.4;text-wrap:balance;color:#dedfe1}
+  #play{flex:1;font-size:17px}
+  #play,#save{border-radius:14px}
+  #switcher{display:flex;justify-content:center}
+  #switcher button{display:grid;place-items:center;min-width:44px;height:44px}
+  #switcher button:before{content:"";width:29px;height:4px;border-radius:6px;background:#494a4c}
+  #switcher [aria-pressed=true]:before{background:var(--accent)}
+  .library{margin-top:0;margin-bottom:22px}
+  h2{font-size:21px;margin:6px 0 16px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+  .grid .pick{display:block;position:relative;background:none;border:0;padding:0;border-radius:12px}
+  .pick img{width:100%;aspect-ratio:1012/1500;border-radius:12px;border:1px solid #ffffff33}
+  .pick[aria-pressed=true] img{border:2px solid var(--accent)}
+  .pick svg{display:block;position:absolute;top:10px;right:10px;width:31px;border-radius:50%;background:#0009}
+  .pick b{display:block;font-size:16px;letter-spacing:-.4px;margin:10px 0 5px}
+  .pick small{font-size:13px;margin:0}
+  #empty{line-height:1.5;color:#ddd}
 }
 #follow-x{display:grid;place-items:center;color:#fff;width:44px;height:44px;margin:0 -12px;opacity:.9}
 #follow-x:hover,#follow-x:focus-visible{color:var(--accent);opacity:1}
@@ -85,10 +109,31 @@ h1{font-size:9.9vw;margin:16px 0}
 #social a{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;border-radius:12px;padding:0 20px;text-decoration:none;color:white;border:1px solid #ffffff52;font-weight:700;font-size:15px}
 #social #share-x{background:var(--accent);color:#080a0b;border-color:transparent}
 #social a:hover,#social a:focus-visible{outline:2px solid white;outline-offset:3px}
-@media(max-width:500px){
+#close{top:calc(12px + env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));min-height:44px}
+dialog[open]{padding:calc(66px + env(safe-area-inset-top)) 16px calc(18px + env(safe-area-inset-bottom))}
+@media(max-width:600px){
   #social{display:grid;max-width:320px;justify-content:stretch;gap:10px;margin-top:18px}
   #punchline{font-size:18px}
-  #reaction{max-height:30dvh}
+  #joke strong{font-size:12.6vw}
+  #reaction{display:block;width:min(76vw,330px);height:auto;max-height:37dvh;object-fit:contain;margin:22px auto}
+  #share-x{min-height:52px}
+  #loading{line-height:1.6}
+}
+@media(max-height:500px) and (orientation:landscape){
+  .hero{padding-top:100px;min-height:100svh}
+  .hero:before{background-size:100% auto}
+  #joke{display:grid;grid-template-columns:minmax(180px,37vw) 1fr;column-gap:20px;align-items:center}
+  #joke strong{font-size:6vw}
+  #punchline{font-size:16px;margin:8px auto}
+  #reaction{grid-column:1;grid-row:1/4;max-width:100%;max-height:60dvh;margin:auto}
+  #social{margin:6px auto}
+  dialog[open]{padding-inline:max(18px,env(safe-area-inset-left),env(safe-area-inset-right))}
+}
+@media(prefers-reduced-motion:no-preference){
+  .pick:active,#play:active,#save:active{transform:scale(.97)}
+  #joke:not([hidden]){animation:appear .24s ease-out}
+  @keyframes appear{from{opacity:0;transform:translateY(10px)}}
+
 }
 </style>
 <header><div class="brand"><svg width="34" height="31" viewBox="0 0 34 31"><path d="M9 1H34L29 9H6ZM5 12H25L20 20H2ZM1 23H12L7 31H0Z"/></svg>Frame</div><nav><button id="movies" aria-pressed="true">Movies</button><button id="list" aria-pressed="false">My List</button><a id="follow-x" href="https://x.com/sufiyan_404" target="_blank" rel="noopener noreferrer" aria-label="View @sufiyan_404 on X" title="@sufiyan_404"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 1.2h3.68l-8.04 9.19L24 22.8h-7.41l-5.8-7.58-6.63 7.58H.48l8.59-9.82L0 1.2h7.6l5.24 6.93zm-1.29 19.42h2.04L6.49 3.27H4.3z"/></svg></a></nav></header>
@@ -100,6 +145,10 @@ h1{font-size:9.9vw;margin:16px 0}
 <div class="meta">2026 · <span id="genre">Action · Adventure</span><b>4K UHD</b><b>HDR</b></div>
 <p id="summary"></p>
 <div class="actions"><button id="play">Watch now</button><button id="save" aria-label="Add to My List">+</button></div>
+<div id="switcher" role="group" aria-label="Choose featured movie">
+  <button aria-label="Show Avengers: Doomsday"></button>
+  <button aria-label="Show Dune: Part Three"></button>
+</div>
 </div>
 </section>
 <section class="library">
@@ -192,13 +241,31 @@ function nextReaction(){
 const find=selector=>document.querySelector(selector);
 const picks=[...document.querySelectorAll('.pick')];
 const films=[
-  ['Avengers','Doomsday','Action · Adventure','Heroes from across the multiverse must unite when Doctor Doom threatens the worlds they call home.'],
-  ['Dune','Part Three','Sci-Fi · Adventure','Paul Atreides rules an empire, but the price of his visions threatens everything he loves.']
+  ['Avengers','Doomsday','Action · Adventure','Heroes from across the multiverse unite to stop Doctor Doom.'],
+  ['Dune','Part Three','Sci-Fi · Adventure','Paul Atreides must choose between his empire and the people he loves.']
 ];
 let selected=0,onlySaved=false;
 let saved=new Set();
 try{saved=new Set(JSON.parse(localStorage.getItem('frame-list')||'[]'))}catch{}
+const switches=[...document.querySelectorAll('#switcher button')];
+switches.forEach((button,i)=>button.onclick=()=>select(i));
+const hero=find('.hero');
+let start;
+hero.addEventListener('touchstart',e=>{
+  start=e.touches.length===1 ? e.touches[0] : null;
+},{passive:true});
+hero.addEventListener('touchcancel',()=>{start=null});
+hero.addEventListener('touchend',e=>{
+  if(!start || !window.matchMedia('(max-width:600px)').matches)return;
+  const dx=e.changedTouches[0].clientX-start.clientX;
+  const dy=e.changedTouches[0].clientY-start.clientY;
+  start=null;
+  if(Math.abs(dx)>55 && Math.abs(dx)>2*Math.abs(dy)){
+    select((selected+(dx<0?1:-1)+films.length)%films.length);
+  }
+},{passive:true});
 function refresh(){
+  switches.forEach((button,i)=>button.setAttribute('aria-pressed',i===selected));
   const active=saved.has(selected);
   const save=find('#save');
   save.textContent=active?'✓':'+';
